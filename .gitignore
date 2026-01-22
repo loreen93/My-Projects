@@ -1,0 +1,66 @@
+
+# Ignore the node_modules directory in any subdirectory of the project.
+**/node_modules
+
+.npm
+
+
+**/package-lock.json
+
+
+
+# Ignore Next.js build output folders.
+**/.next
+**/out
+
+# Ignore compiled binary addons.
+**/build/Release
+
+# Ignore output of 'npm pack'.
+*.tgz
+
+
+
+# Ignore TypeScript cache files.
+*.tsbuildinfo
+
+# Ignore optional caches for linters and other tools.
+.eslintcache
+.stylelintcache
+
+# Ignore Next.js cache.
+.cache
+
+
+
+# Ignore log files.
+logs/
+*.log
+npm-debug.log*
+Service-logs/
+
+
+# Ignore Node.js diagnostic reports.
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+
+
+# Ignore all environment variable files. These contain secrets and should
+#.env
+#.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+#.env.*.local
+
+# Ignore Visual Studio Code specific files.
+.vscode/
+
+# Ignore macOS specific files.
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Ignore Windows specific files.
+Thumbs.db
+ehthumbs.db

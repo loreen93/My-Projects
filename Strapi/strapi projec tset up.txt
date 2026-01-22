@@ -1,0 +1,65 @@
+npm install -g npm
+npm install -g create-strapi-app
+create-strapi-app my-strapi-project --quickstart
+
+click 'skip' to continue
+
+Once it is done ,we can see the strapi screen.
+ add necessary credentials
+  In Content(side nav)
+Content manager-manage the Content types
+ In Collection type,we can see User which is automatically created by default
+
+ In Content type builder-we can make 3 types of Content
+ new collection type-we can create anything like,services,products,pages
+ single types builder-we can make use of this for home page
+ components-can make reusable components
+ Media library-we can see all our files,images etc stored in our strapi application
+ Plugins-we can build our own  plugin or use the existing one
+ Market place-other software in strapi market
+ Settings-2 types of users(administrator and users)
+ Administrtion panel-my role is shown as 'Super Admin'
+Administration Panel-->Users-->we can add a new user and assign different roles to the user
+Administration Panel-->Roles-->we can add new roles and assign different permissions(We can manage the access the users have)
+The users can directly interct with the strapi panel
+User and permissions plugin:fontend we can add account,search,cart,The users can't directly interact
+with the strapi panel,but can interact with the application through the front end
+
+Create new collection type 'Landing Page',we can have different data formats like text,boolean
+
+Add fields:
+Title- short text
+Description-long text
+UID(Unique id)-name slug,Attached feild dropdown(select 'Title')
+
+Click 'Finish' and 'Save'
+
+
+Go to content manager,create new entry
+After creating a new entry ,click 'Save' and 'publish',go to the 'Setting' to access the frontend page .For that go to 
+'USERS AND PERMISSIONS PLUGIN'-->'Roles' -->Public-->Landing Page
+In that we give permission for 'find' and 'findOne' and click 'Save' wecan see the api like
+GET
+/api/langing-pages/:id
+
+Go to postman and paste the api generated 'http://localhost:1337/api/langing-pages'
+we can see the resultant data of the above API
+
+we can go to 'Content-type Builder' and create a new component 
+Display name-'Meta Data'
+Select a ctegory-seo
+Click 'continue' and select 'Text' feild 
+add metaTitle-short Text
+add metaDescription-long Text
+
+Click 'Media'.'Advanced settings' click 'Images' back to 'Basic settings',name 'metaImage' and 
+click 'Finish' and 'Save'
+
+Add that component to landing page
+For this,Go to 'Landing PAge' in 'Colection types' and click 'Add another field to this content type
+click Component--->'Use an existing component' click 'Select a component' -->'Single Component' 
+give name-metadata
+Select a component-seo-Meta Data and click 'Finish' and 'Save'
+Go to 'Content Manager' .in LAnding page add new meta data
+
+

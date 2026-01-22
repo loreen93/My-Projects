@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Minimalist Chat App</title>
+</head>
+<body>
+    <div class="container">
+        <p class="msg">Messages:</p>
+        <div id="messages" class="messages"></div>
+        <form id="msgForm" class="msgForm">
+            <input type="text" placeholder="Send message" class="input" id="inputBox" />
+            <input type="submit" class="btn" value="Send">
+        </form>
+    </div>
+    <script type="text/javascript">
+        const wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+        const hostname = window.location.hostname;
+        const port = window.location.port || (wsProtocol === 'wss:' ? 443 : 80);
+        const ws = new WebSocket(`http://localhost:8080`);//Creates a WebSocket instance (ws) that connects to http://localhost:8080.
+        // const ws = new WebSocket(`${wsProtocol}://${hostname}:${port}`);
+        ws.binaryType = "blob";
+        
+        // Log socket opening and closing
+        ws.addEventListener("open", event => {
+            console.log("WebSocket connection opened");//Logs a message when the WebSocket connection is successfully opened.
+        });
+        ws.addEventListener("close", event => {
+            console.log("WebSocket connection closed");
+        });
+
+        ws.onmessage = function (event) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('msgCtn');
+           console.log(event.data instanceof Blob)
+            if (event.data instanceof Blob) {
+                const reader = new FileReader();
+
+                reader.onload = () => {
+                    msgDiv.textContent = reader.result;
+                    document.getElementById('messages').appendChild(msgDiv);
+                };
+                reader.readAsText(event.data);
+            } else {
+                console.log("Received message: " + event.data);
+                msgDiv.textContent = event.data;
+                document.getElementById('messages').appendChild(msgDiv);
+            }
+        }
+
+        const form = document.getElementById('msgForm');
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const message = document.getElementById('inputBox').value;
+            ws.send(message);
+            document.getElementById('inputBox').value = '';
+        });
+    </script>
+</body>
+</html>
